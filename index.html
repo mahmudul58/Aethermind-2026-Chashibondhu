@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChashiBondhu | Static UI Mockup</title>
+<meta name="description" content="ChashiBondhu: plan the crop, protect the harvest, preserve the profit. Round 1 static UI mockup with demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f2;--bg2:#e9f1e8;--card:#fff;--ink:#12261a;--mute:#5b6e61;--line:#dbe6da;--g1:#0b3d26;--g2:#14703f;--g3:#1fa35a;--lime:#c6f06a;--amb:#f5a623;--red:#d64545;--ok:#1f9d5a;--shadow:0 18px 50px -20px rgba(11,61,38,.35)}
+@media(prefers-color-scheme:dark){:root{--bg:#09120d;--bg2:#0e1a13;--card:#13221a;--ink:#e7f2ea;--mute:#8fa597;--line:#233a2c;--shadow:0 18px 50px -20px rgba(0,0,0,.7)}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.55 Inter,"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.bn{font-family:"Hind Siliguri",Inter,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.brand small{font-weight:500;color:var(--mute);font-size:13px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--g2),var(--g3));display:grid;place-items:center;box-shadow:0 6px 16px -6px var(--g3)}
+.pill{font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:rgba(245,166,35,.16);color:#b86e00;border:1px solid rgba(245,166,35,.45)}
+@media(prefers-color-scheme:dark){.pill{color:var(--amb)}}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 400px at 85% -10%,rgba(198,240,106,.28),transparent 60%),linear-gradient(135deg,var(--g1),#0e5a36 60%,#127a47)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding:54px 20px 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{margin-top:16px;color:rgba(255,255,255,.82);max-width:540px;font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.cta{display:inline-flex;margin-top:26px;background:var(--lime);color:#0b3d26;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;box-shadow:0 10px 26px -10px rgba(198,240,106,.7)}
+.stats{display:grid;gap:12px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px;backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}
+.stat span{font-size:13px;color:rgba(255,255,255,.75)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-bottom:52px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:20px}}
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:26px 0 8px;scrollbar-width:none}
+.tab{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:.18s}
+.tab i{font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:var(--bg2);color:var(--g2)}
+.tab[aria-selected=true]{background:var(--g1);color:#fff;border-color:var(--g1);box-shadow:var(--shadow)}
+.tab[aria-selected=true] i{background:var(--lime);color:var(--g1)}
+/* stage layout */
+.stage{display:none;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start;padding:18px 0 56px}
+.stage.on{display:grid;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+.story .num{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--g3);text-transform:uppercase}
+.story h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 6px}
+.story p.sub{color:var(--mute);margin-bottom:18px}
+.flow{display:grid;gap:10px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:14px}
+.flow b{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--g2);padding-top:2px}
+.note{margin-top:14px;font-size:12.5px;color:var(--mute)}
+/* phone */
+.phone{width:100%;max-width:380px;margin:0 auto;border-radius:38px;padding:11px;background:linear-gradient(160deg,#1c2b22,#0b1510);box-shadow:var(--shadow)}
+.screen{border-radius:28px;background:var(--bg);overflow:hidden;min-height:560px}
+.appbar{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:16px 18px 14px}
+.appbar small{opacity:.75;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.appbar h3{font-size:20px;margin-top:2px;letter-spacing:-.01em}
+.body{padding:14px;display:grid;gap:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.field{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.field div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:600}
+.field span{display:block;font-size:10.5px;font-weight:500;color:var(--mute)}
+.rank{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.badge{width:34px;height:34px;border-radius:11px;background:var(--bg2);color:var(--g2);font-weight:800;display:grid;place-items:center}
+.rank.top .badge{background:linear-gradient(135deg,var(--g2),var(--g3));color:#fff}
+.rank h4{font-size:14.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--bg2);color:var(--mute)}
+.why{font-size:13px;color:var(--mute)}
+.bar{height:9px;border-radius:9px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--g3),var(--lime))}
+.alert{border:1px solid rgba(214,69,69,.4);background:rgba(214,69,69,.09);border-radius:16px;padding:13px 14px}
+.alert small{color:var(--red);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.alert strong{display:block;font-size:22px;letter-spacing:-.02em;margin:3px 0}
+.alert span{font-size:12.5px;color:var(--mute)}
+.st{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff;white-space:nowrap}
+.hi{background:var(--red)}.me{background:#d98a00}.lo{background:var(--ok)}
+.plot{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.plot[aria-pressed=true]{border-color:var(--g3);box-shadow:0 0 0 3px rgba(31,163,90,.18)}
+.plot b{font-size:14px}.plot small{display:block;color:var(--mute);font-size:12px}
+.sms{background:#e4f5e4;color:#14301f;border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:13.5px;max-width:92%}
+.sms small{display:block;font-size:10.5px;color:#4d6b57;margin-bottom:2px;font-weight:600}
+@media(prefers-color-scheme:dark){.sms{background:#1b3a28;color:#dff3e4}.sms small{color:#8fb59d}}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;font:inherit;font-weight:600;padding:8px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g1);color:#fff;border-color:var(--g1)}
+.hub h4{display:flex;justify-content:space-between;font-size:14px}
+.hub .cap{font-size:12px;color:var(--mute);margin:6px 0 5px;display:flex;justify-content:space-between}
+.book{width:100%;border:0;cursor:pointer;font:inherit;font-weight:700;padding:13px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--g2),var(--g3));box-shadow:0 10px 22px -10px var(--g3)}
+.book.done{background:var(--ok)}
+.tip{border-left:4px solid var(--amb)}
+.tip b{font-size:13px}.tip p{font-size:13px;color:var(--mute)}
+/* browser frame (dashboard) */
+.browser{border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.chrome{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.chrome span{width:10px;height:10px;border-radius:50%;background:#e45c5c}.chrome span:nth-child(2){background:#f0b43c}.chrome span:nth-child(3){background:#3ec26d}
+.chrome em{margin-left:10px;font-style:normal;font-size:12px;color:var(--mute);background:var(--card);padding:3px 12px;border-radius:99px;border:1px solid var(--line)}
+.dash{padding:18px;display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.kpi span{font-size:12px;color:var(--mute)}.kpi b{display:block;font-size:24px;letter-spacing:-.02em;margin:2px 0 6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+/* footer */
+.sdg{background:var(--g1);color:#fff}
+.sdg .wrap{padding:34px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.sdg h3{font-size:18px;letter-spacing:-.01em}.sdg p{color:rgba(255,255,255,.7);font-size:13.5px;margin-top:4px}
+.sdgs{display:flex;gap:10px}.sdgs span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 14px;font-weight:700}
+.sdgs small{display:block;font-weight:500;font-size:11px;color:rgba(255,255,255,.7)}
+footer{text-align:center;padding:18px;color:var(--mute);font-size:12.5px}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 6-7 10-9"/></svg></span>ChashiBondhu <small class="bn">চাষিবন্ধু</small></div>
+  <span class="pill">Round 1 static mockup · demo data only</span>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">AI crop-cycle companion · Bogura pilot</span>
+    <h1>Right crop. Right harvest day. <em>Right storage.</em></h1>
+    <p class="lead">One Bangla-first companion that guides small farmers from seed to sale: plan the crop, protect the harvest before floods and heavy rain, and preserve the profit in nearby solar cold hubs.</p>
+    <div class="chips"><span class="chip">Bangla-first</span><span class="chip">SMS alerts</span><span class="chip">Solar cold hubs</span><span class="chip">Shibganj and Gabtali, Bogura</span></div>
+    <a class="cta" href="#demo">Explore the farmer flow</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>3 stages</b><span>Plan, Protect, Preserve</span></div>
+    <div class="stat"><b>SDG 2.3</b><span>plus 12.3 and 13.1</span></div>
+    <div class="stat"><b>~1 in 5</b><span>Bogura vegetables lost, FY2024-25 (DAE)</span></div>
+  </div>
+</div></section>
+
+<main class="wrap" id="demo">
+  <div class="tabs" role="tablist" aria-label="Product flow">
+    <button class="tab" role="tab" aria-selected="true" data-s="0"><i>1</i>Plan</button>
+    <button class="tab" role="tab" aria-selected="false" data-s="1"><i>2</i>Protect</button>
+    <button class="tab" role="tab" aria-selected="false" data-s="2"><i>3</i>Preserve</button>
+    <button class="tab" role="tab" aria-selected="false" data-s="3"><i>H</i>Hub dashboard</button>
+  </div>
+
+  <!-- 1 PLAN -->
+  <article class="stage on" id="s0">
+    <div class="story">
+      <span class="num">Stage 1 · Before sowing</span>
+      <h2>Pick the crop that fits the land, season and market</h2>
+      <p class="sub">Farmers choose by habit or a neighbour's advice. ChashiBondhu ranks options and explains why, in simple Bangla.</p>
+      <div class="flow">
+        <div><b>Farmer does</b><span>Selects upazila, land type and season.</span></div>
+        <div><b>System does</b><span>Scores crops and varieties for soil, season, rainfall and prices.</span></div>
+        <div><b>Farmer gets</b><span>Ranked list with yield range, input cost and a Bangla reason.</span></div>
+      </div>
+      <p class="note">Ranges are placeholders. Real scores come from the Round 3 crop-variety engine.</p>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="appbar"><small>Stage 1</small><h3>Plan <span class="bn">| পরিকল্পনা</span></h3></div>
+      <div class="body">
+        <div class="field"><div><span>Upazila</span>Shibganj</div><div><span>Land type</span>Medium high</div><div><span>Season</span>Rabi</div></div>
+        <div class="card rank top"><div class="badge">1</div><div><h4>Tomato · BARI Tomato-14 <span class="tag">demo</span></h4><div class="meta"><span class="tag">Yield: medium-high</span><span class="tag">Cost: medium</span></div><p class="why bn">শীতে ভালো ফলন, স্থানীয় বাজারে চাহিদা বেশি</p></div></div>
+        <div class="card rank"><div class="badge">2</div><div><h4>Brinjal <span class="tag">demo variety</span></h4><div class="meta"><span class="tag">Yield: medium</span><span class="tag">Cost: low</span></div><p class="why bn">কম খরচে নিয়মিত তোলা যায়</p></div></div>
+        <div class="card rank"><div class="badge">3</div><div><h4>Cucumber <span class="tag">demo variety</span></h4><div class="meta"><span class="tag">Yield: medium</span><span class="tag">Cost: low</span></div><p class="why bn">স্বল্পমেয়াদি, দ্রুত আয়</p></div></div>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- 2 PROTECT -->
+  <article class="stage" id="s1">
+    <div class="story">
+      <span class="num">Stage 2 · Before harvest</span>
+      <h2>Know whether to harvest now, part, or wait</h2>
+      <p class="sub">When heavy rain, floods or a cyclone are coming, the farmer gets one clear action instead of raw weather data.</p>
+      <div class="flow">
+        <div><b>Farmer does</b><span>Logs the sowing date and variety once.</span></div>
+        <div><b>System does</b><span>Estimates crop maturity, reads forecasts, calculates a harvest-risk score.</span></div>
+        <div><b>Farmer gets</b><span>SMS or app alert with action, time window and confidence.</span></div>
+      </div>
+      <p class="note">Tap a plot to see its status. All values are demo data.</p>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="appbar"><small>Stage 2</small><h3>Protect <span class="bn">| সুরক্ষা</span></h3></div>
+      <div class="body">
+        <div class="card"><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)"><span>Tomato · sown 12 Dec</span><b style="color:var(--ink)">82% mature</b></div><div class="bar" style="margin-top:8px"><i style="width:82%"></i></div></div>
+        <div class="alert"><small>Heavy rain expected in 3 days · high risk</small><strong>Harvest part now</strong><span>Cut the ripest plots first. Window: next 48 hours. Confidence: 78% (demo).</span></div>
+        <button class="plot" aria-pressed="true" data-m="Plot A is 88% mature. Harvest now."><span><b>Plot A</b><small>88% mature · harvest now</small></span><span class="st hi">High</span></button>
+        <button class="plot" aria-pressed="false" data-m="Plot B is 74% mature. Harvest part."><span><b>Plot B</b><small>74% mature · harvest part</small></span><span class="st me">Medium</span></button>
+        <button class="plot" aria-pressed="false" data-m="Plot C is 55% mature. Wait."><span><b>Plot C</b><small>55% mature · wait</small></span><span class="st lo">Low</span></button>
+        <div class="sms"><small>SMS preview · Bangla (demo)</small><span class="bn">আগামী ৩ দিনে ভারী বৃষ্টির সম্ভাবনা। প্লট A আজই কাটুন।</span></div>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- 3 PRESERVE -->
+  <article class="stage" id="s2">
+    <div class="story">
+      <span class="num">Stage 3 · After harvest</span>
+      <h2>Store it nearby and sell at the right time</h2>
+      <p class="sub">Spoilage and forced low-price sales end when a solar mini cold hub is one booking away.</p>
+      <div class="flow">
+        <div><b>Farmer does</b><span>Taps "I will harvest X kg".</span></div>
+        <div><b>System does</b><span>Finds the nearest hub with free space, books a slot, tracks storage.</span></div>
+        <div><b>Farmer gets</b><span>Booked cold slot, sell-time advice and verified buyer offers.</span></div>
+      </div>
+      <p class="note">Try the quantity selector and the booking button. Demo confirmation only.</p>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="appbar"><small>Stage 3</small><h3>Preserve <span class="bn">| সংরক্ষণ</span></h3></div>
+      <div class="body">
+        <div class="card"><div style="font-size:12px;color:var(--mute);margin-bottom:8px">I will harvest (kg)</div><div class="seg"><button aria-pressed="true">500</button><button aria-pressed="false">1000</button><button aria-pressed="false">2000</button></div></div>
+        <div class="card hub"><h4>Gabtali Hub 1 · 4 km <span class="st lo">Nearest</span></h4><div class="cap"><span>Free capacity: 3.2 t</span><span>Tk 3/kg per 5 days</span></div><div class="bar"><i style="width:36%"></i></div></div>
+        <div class="card hub"><h4>Shibganj Hub 2 · 9 km</h4><div class="cap"><span>Free capacity: 1.1 t</span><span>Tk 3/kg per 5 days</span></div><div class="bar"><i style="width:78%"></i></div></div>
+        <button class="book" id="bk">Book cold slot</button>
+        <div class="card tip"><b>Sell-time advice</b><p>Hold 5 days, sell on market day (Thu). Expected price uplift vs selling today: placeholder.</p></div>
+        <div class="card tip" style="border-left-color:var(--g3)"><b>Buyer offers</b><p>Verified aggregator: 1 offer (demo).</p></div>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- HUB -->
+  <article class="stage" id="s3">
+    <div class="story">
+      <span class="num">For hub operators</span>
+      <h2>Run bookings, capacity and payments in one place</h2>
+      <p class="sub">Operators get more utilisation and a simple digital system instead of notebooks and phone calls.</p>
+      <div class="flow">
+        <div><b>Operator does</b><span>Opens the dashboard and confirms arrivals.</span></div>
+        <div><b>System does</b><span>Tracks capacity, bookings, storage fees and due payments.</span></div>
+        <div><b>Operator gets</b><span>Full hub status at a glance.</span></div>
+      </div>
+    </div>
+    <div class="browser">
+      <div class="chrome"><span></span><span></span><span></span><em>chashibondhu / hub / gabtali-1</em></div>
+      <div class="dash">
+        <div class="kpis">
+          <div class="kpi"><span>Capacity used</span><b>62%</b><div class="bar"><i style="width:62%"></i></div></div>
+          <div class="kpi"><span>Bookings this month</span><b>34</b><div class="bar"><i style="width:68%"></i></div></div>
+          <div class="kpi"><span>Storage fees (demo)</span><b>Tk 18,400</b><div class="bar"><i style="width:55%"></i></div></div>
+        </div>
+        <div class="tw"><table>
+          <tr><th>Farmer</th><th>Produce</th><th>Qty</th><th>Slot</th><th>Status</th></tr>
+          <tr><td>Farmer 1</td><td>Tomato</td><td>500 kg</td><td>12-17 Mar</td><td><span class="st lo">Stored</span></td></tr>
+          <tr><td>Farmer 2</td><td>Brinjal</td><td>300 kg</td><td>14-19 Mar</td><td><span class="st me">Arriving</span></td></tr>
+          <tr><td>Farmer 3</td><td>Tomato</td><td>800 kg</td><td>15-20 Mar</td><td><span class="st hi">Payment due</span></td></tr>
+        </table></div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<section class="sdg"><div class="wrap">
+  <div><h3>Built for impact you can measure</h3><p>Yield and income, produce loss, and crop value saved per hazard event, tracked against a baseline in the pilot.</p></div>
+  <div class="sdgs"><span>2.3<small>Productivity and income</small></span><span>12.3<small>Less food loss</small></span><span>13.1<small>Climate resilience</small></span></div>
+</div></section>
+<footer>ChashiBondhu · Aethermind 2026 · Static UI prototype with demo data. No backend or AI code.</footer>
+
+<script>
+var tabs=document.querySelectorAll('.tab'),stages=document.querySelectorAll('.stage');
+tabs.forEach(function(t){t.addEventListener('click',function(){
+  tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});
+  stages.forEach(function(s,i){s.classList.toggle('on',i==t.dataset.s)});
+})});
+document.querySelectorAll('.plot').forEach(function(p){p.addEventListener('click',function(){
+  document.querySelectorAll('.plot').forEach(function(x){x.setAttribute('aria-pressed',x===p)});
+})});
+document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+  b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+})});
+var bk=document.getElementById('bk');
+bk.addEventListener('click',function(){bk.classList.add('done');bk.textContent='Slot booked: Gabtali Hub 1, 5 days (demo confirmation)'});
+</script>
+</body>
+</html>
